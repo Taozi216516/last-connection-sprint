@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#132f29">
+<title>Last Connection • Night timetable planner</title>
+<link rel="stylesheet" href="night.css">
+<header><div><strong>↗ Last Connection</strong><small>Offline timetable planner</small></div>
+<button id="print">Print route</button></header>
+<main>
+<section>
+  <h1>When do I have to leave?</h1>
+  <p>Paste a timetable to find your last ride and see which cancellations would strand you.</p>
+  <div class="pair">
+    <label>From<select id="origin"></select></label><label>To<select id="dest"></select></label>
+    <label>Arrive by<input id="deadline" value="24:20" maxlength="5" autocomplete="off"></label>
+    <label>Transfer (min)<input id="gap" type="number" min="0" max="2879" value="5"></label>
+  </div>
+  <div class="row"><label for="table">Timetable</label><button id="reset">Reset example</button></div>
+  <textarea id="table" rows="9" spellcheck="false" aria-describedby="note">
+Pier > Gate 23:15 23:52
+Pier > Market 23:25 23:40
+Market > Gate 23:46 24:07
+Pier > Bank 23:40 23:52
+Bank > Gate 23:57 24:12
+Pier > Bank 23:44 23:56
+Bank > Gate 24:10 24:24</textarea>
+  <p id="note">Start &gt; End HH:MM HH:MM. Use local time and add 24 after midnight. 24:20 means 12:20 AM tomorrow.</p>
+</section>
+<section id="ticket">
+  <div class="row"><small id="badge"></small><span id="count"></span></div>
+  <button id="restore" hidden></button>
+  <div aria-live="polite" aria-atomic="true"><h2 id="leave"></h2><p id="status"></p></div>
+  <div id="timeline" aria-hidden="true"></div>
+  <ol id="route"></ol>
+  <div id="test"><h3>What if a service is cancelled?</h3>
+    <p id="guarantee"></p><div id="options"></div>
+  </div>
+</section>
+</main>
+<script src="engine.js"></script>
+<script src="board.js"></script>
+</html>
