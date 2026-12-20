@@ -1,0 +1,75 @@
+*{box-sizing:border-box}
+:root{--ink:#132f29;--paper:#f8f7ef;--mint:#cefa77;--rule:#bbc6b9;--muted:#4a615a}
+body{margin:0;background:var(--paper);color:var(--ink);font:17px/1.42 system-ui,sans-serif}
+main,header{max-width:1180px;padding-inline:4vw;margin:auto}
+header,header div,.row,button{display:flex;justify-content:space-between;align-items:center;gap:14px}
+header{padding-block:25px}
+strong{font-size:22px;letter-spacing:-1px}
+header small{border-left:1px solid var(--rule);padding-left:14px}
+small,#count,.row label,.pair label{font-size:14px;font-weight:550}
+header small,p{color:var(--muted)}
+main{display:grid;grid-template-columns:1fr 1.05fr;gap:5vw;padding-bottom:36px}
+section{min-width:0;border-top:2px solid;padding-top:30px}
+h1,h2,h3,p{margin:0}
+h1{font-size:clamp(32px,3.8vw,52px);line-height:1.02;letter-spacing:-.055em;max-width:15ch;text-wrap:balance}
+p{margin-block:16px}
+button,input,select,textarea{font:inherit;color:inherit;background:none;border:1px solid var(--rule);border-radius:6px}
+button{cursor:pointer;padding:0 16px;min-height:44px;font-size:14px;font-weight:600;transition:.15s}
+button:hover{background:var(--ink);color:var(--paper);transform:translateY(-1px)}
+button:active{transform:translateY(1px)}
+button:disabled{opacity:.5;pointer-events:none}
+:focus-visible{outline:3px solid #e87526;outline-offset:2px}
+.pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+input,select,textarea{width:100%;background:#fffefa;padding:9px;min-height:46px}
+select,input{display:block;margin-top:5px;font-size:17px}
+section>.row{margin:12px 0 7px}
+#reset{border:0;text-decoration:underline;text-underline-offset:4px}
+textarea{font:15px/1.52 ui-monospace,Consolas,monospace;resize:vertical}
+#note,li small{font-size:14px;margin:4px 0}
+#ticket{background:var(--ink);color:#fffef3;align-self:start;padding:clamp(20px,3vw,42px);border:0;border-radius:16px}
+#ticket>.row{margin:0}
+#ticket p,#count,li small{color:#c5d8ce}
+#ticket small:not(li small){color:var(--mint);font-weight:700}
+h2{color:var(--mint);font:600 clamp(38px,7vw,92px)/1.2 system-ui;letter-spacing:-.05em;overflow-wrap:anywhere}
+#status{font-size:18px;margin:0}
+#timeline:not(:empty){display:flex;gap:2px;margin-top:18px;height:10px;border-radius:3px;overflow:hidden}
+.ride{background:var(--mint)}
+.wait{background:repeating-linear-gradient(110deg,#ffbf66,#ffbf66 3px,transparent 3px,transparent 6px)}
+.spare{background:#628376}
+ol{list-style:none;margin:22px 0;padding:0;border-left:2px solid var(--mint);margin-left:6px}
+li{position:relative;padding-left:22px;display:grid;grid-template-columns:1fr auto;gap:6px 12px;align-items:baseline}
+li+li{margin-top:20px}
+li:before{content:"";position:absolute;top:6px;left:-7px;background:var(--mint);border-radius:50%;width:12px;height:12px}
+li span,h2,input{font-variant-numeric:tabular-nums}
+li small{grid-column:1/-1}
+#test{border-top:1px dashed #78968a;padding-top:22px}
+h3{font-size:20px;line-height:1.24;letter-spacing:-.5px}
+#test p{font-size:15px;margin:9px 0 15px}
+#options button{width:100%;margin-top:8px;text-align:left;padding:12px;border-color:#698278}
+#options button:hover,#options button[aria-pressed=true]{background:var(--mint);color:var(--ink)}
+#options b{white-space:nowrap}
+li b,#options span{overflow-wrap:anywhere;min-width:0}
+#guarantee{overflow-wrap:anywhere}
+[hidden]{display:none!important}
+#restore{margin-top:14px}
+#restore:hover{background:var(--mint);color:var(--ink)}
+@media(max-width:940px){
+  main{gap:24px}
+  li{grid-template-columns:1fr}
+}
+@media(max-width:740px){
+  main{grid-template-columns:1fr}
+  header small{display:none}
+  header{padding-block:18px}
+  strong{font-size:19px}
+  h1{max-width:100%}
+  h2{font-size:clamp(40px,13vw,74px)}
+  textarea{height:150px;font-size:14px}
+  #options button{flex-wrap:wrap}
+}
+@media(prefers-reduced-motion:reduce){button{transition:none}}
+@media print{
+  header button,section:first-child,#test,#restore{display:none}
+  main{display:block}
+  #ticket,#ticket *{background:white;color:black!important;border-color:black}
+}
